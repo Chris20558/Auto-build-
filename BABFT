@@ -1,0 +1,105 @@
+loadstring([[
+--// Ultimate BABFT Script
+--// by Fluxor
+
+-- Services
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local UIS = game:GetService("UserInputService")
+local Player = Players.LocalPlayer
+
+-- Cleanup
+if game.CoreGui:FindFirstChild("UltimateBABFT") then
+    game.CoreGui.UltimateBABFT:Destroy()
+end
+
+-- ScreenGui
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "UltimateBABFT"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = game.CoreGui
+
+-- Watermark
+local Watermark = Instance.new("TextLabel", ScreenGui)
+Watermark.Size = UDim2.new(0, 220, 0, 30)
+Watermark.Position = UDim2.new(1, -230, 1, -40)
+Watermark.BackgroundTransparency = 1
+Watermark.Text = "Ultimate BABFT | Fluxor"
+Watermark.TextColor3 = Color3.fromRGB(255,140,0)
+Watermark.Font = Enum.Font.GothamBold
+Watermark.TextSize = 14
+Watermark.TextTransparency = 1
+Watermark.ZIndex = 10
+
+TweenService:Create(
+    Watermark,
+    TweenInfo.new(1.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+    {TextTransparency = 0.15}
+):Play()
+
+-- Main Frame
+local Main = Instance.new("Frame", ScreenGui)
+Main.Size = UDim2.fromScale(0.42, 0.46)
+Main.Position = UDim2.fromScale(0.29, 0.24)
+Main.BackgroundColor3 = Color3.fromRGB(25,25,25)
+Main.BorderSizePixel = 0
+Main.Active = true
+Main.Draggable = true
+
+Instance.new("UICorner", Main).CornerRadius = UDim.new(0,12)
+
+-- Top Bar
+local Top = Instance.new("Frame", Main)
+Top.Size = UDim2.new(1,0,0.12,0)
+Top.BackgroundColor3 = Color3.fromRGB(18,18,18)
+Top.BorderSizePixel = 0
+Instance.new("UICorner", Top).CornerRadius = UDim.new(0,12)
+
+-- Title
+local Title = Instance.new("TextLabel", Top)
+Title.Size = UDim2.new(1,-10,0.6,0)
+Title.Position = UDim2.new(0,5,0,4)
+Title.BackgroundTransparency = 1
+Title.Text = "🔥 Ultimate BABFT Script"
+Title.TextColor3 = Color3.fromRGB(255,170,0)
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 20
+Title.TextXAlignment = Left
+
+-- Credit
+local Credit = Instance.new("TextLabel", Top)
+Credit.Size = UDim2.new(1,-15,0,18)
+Credit.Position = UDim2.new(0,0,1,-20)
+Credit.BackgroundTransparency = 1
+Credit.Text = "by Fluxor"
+Credit.TextColor3 = Color3.fromRGB(255,170,0)
+Credit.Font = Enum.Font.GothamMedium
+Credit.TextSize = 14
+Credit.TextXAlignment = Right
+
+task.spawn(function()
+    while true do
+        TweenService:Create(Credit,TweenInfo.new(1.2,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut),{TextTransparency=0.4}):Play()
+        task.wait(1.2)
+        TweenService:Create(Credit,TweenInfo.new(1.2,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut),{TextTransparency=0}):Play()
+        task.wait(1.2)
+    end
+end)
+
+-- Tabs Panel
+local Tabs = Instance.new("Frame", Main)
+Tabs.Size = UDim2.new(0.26,0,0.88,0)
+Tabs.Position = UDim2.fromScale(0,0.12)
+Tabs.BackgroundColor3 = Color3.fromRGB(20,20,20)
+Tabs.BorderSizePixel = 0
+
+-- Content Panel
+local Content = Instance.new("Frame", Main)
+Content.Size = UDim2.new(0.74,0,0.88,0)
+Content.Position = UDim2.fromScale(0.26,0.12)
+Content.BackgroundColor3 = Color3.fromRGB(30,30,30)
+Content.BorderSizePixel = 0
+
+-- Layout
+local TabLayout = Instance.new("UIList
+                                                                        
